@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote alias="repo" fetch="https://git.yoctoproject.org" name="yp"/>
+  <remote alias="repo" fetch="https://github.com/openembedded" name="oe"/>
+
+  <remote alias="repo" fetch="https://github.com/uptane"  name="uptane"/>
+  <remote alias="repo" fetch="https://github.com/iris-GmbH" name="iris"/>
+  <remote alias="repo" fetch="https://github.com/torizon" name="torizon"/>
+  <remote fetch="https://github.com/EstebanSannin" name="estebansannin"/>
+
+  <default sync-j="4" sync-s="true"/>
+
+  <project name="meta-openembedded" remote="oe" path="layers/meta-openembedded" revision="47d7dbdd10890bbd429bc0cccbe14435c37e5af1" upstream="wrynose"/>
+  <project name="openembedded-core" remote="oe" path="layers/openembedded-core" revision="bb14ef50f1af8c96282e0533c53535deadda7365" upstream="wrynose"/>
+  <project name="bitbake" path="layers/openembedded-core/bitbake" remote="oe" revision="f0df79b6b56f6a69067adf974978d9405077f246" upstream="2.18"/>
+  <project name="meta-yocto" remote="yp" path="layers/meta-yocto" revision="ddeeba423ff0565b8f1192f16072b5993d5ea6a0" upstream="wrynose"/>
+
+  <project name="meta-virtualization" remote="yp" path="layers/meta-virtualization" revision="70a5d5a65d7237cfe978961fa4d8765c895cddc8" upstream="wrynose"/>
+
+  <project name="meta-security" remote="yp" path="layers/meta-security" revision="2703974d5e2d61b221dffa302c2e059a522adbf3" upstream="wrynose"/>
+
+  <project name="meta-rockchip" remote="yp" path="layers/meta-rockchip" revision="9d02575bfd9ca5e87c394f593f2bbdbdee914d4e" upstream="wrynose"/>
+  <project name="meta-arm" remote="yp" path="layers/meta-arm" revision="673e8d7c5dcd14de58092eb73e6ecc5eee5c1735" upstream="wrynose"/>
+
+  <project name="meta-updater" path="layers/meta-updater" remote="uptane" revision="92f4788c30fdcab2d376eb9ae6b191bda7d06d0a" upstream="wrynose"/>
+  <project name="meta-cyclonedx" path="layers/meta-cyclonedx" remote="iris" revision="5b9d37f5d5cbab0c9fb59b46e3ebe4c7ef78887f" upstream="wrynose"/>
+  <project name="meta-torizon" path="layers/meta-torizon" remote="torizon" revision="ed108d1998bde9ad6a5e4d994a32211aaae03849" upstream="wrynose-8.x.y"/>
+  <project name="meta-torizon-bsp" path="layers/meta-torizon-bsp" remote="estebansannin" revision="rockchip">
+    <linkfile dest="setup-environment" src="scripts/setup-environment"/>
+  </project>
+</manifest>
